@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Awesome-pyecharts</title>
+<script src="https://assets.pyecharts.org/assets/v5/echarts.min.js" type="text/javascript"></script>
+<style>
+                body { min-height: 1200px; padding-bottom: 100px; }
+                pre { white-space: pre-wrap; max-height: 1000px; overflow-y: auto; }
+                button { display: none !important; }
+            </style></head>
+<body><div class="report-header" style="max-width:800px; margin:0 auto; padding:0px;"><h1 style="text-align:center; color:#333; margin-bottom:30px;">郑翔文的体质检测报告</h1><div style="margin-bottom:20px; padding:10px; background:#f5f5f5; border-radius:5px;">姓名：郑翔文  |  性别：男  |  年龄：21岁  |  身高：168cm  |  体重：60kg</div><div class="report-content" style="margin-bottom:40px;"><h2 style="color:#2980b9; margin-bottom:10px;">个人体能分析与建议</h2><pre style="max-width:100%; white-space:pre-wrap; line-height:1.6; font-size:14px; font-family:Arial, sans-serif; margin:0; padding:10px; border-left:4px solid #2980b9; background-color:#f9f9f9;">**身体基本参数**：
+
+* 郑翔文的身高168cm和体重60kg表明其体型属于中等偏瘦，可以考虑适当增肌以提高身体力量。
+
+**运动结果分析**：
+
+* 引体向上6个反映出上肢力量尚可，但仍有提升空间。
+* 俯卧撑和仰卧起坐各5个表明灵敏性和柔韧性处于中等水平，建议增加相关训练以提高表现。
+* 平衡力为1（假设这是一个评分系统），说明需要加强平衡训练，以减少运动中的摔倒风险。
+* 深蹲6个显示下肢力量一般，可通过定期的力量训练进行增强。
+* 跳绳16个表明协调性较好，但仍可通过更多练习进一步优化。
+
+**动作发展**：
+
+* 建议制定一个全面的训练计划，包括力量训练、柔韧性练习、平衡训练和有氧运动，以全面提升身体素质。
+* 针对上肢力量，可以引入哑铃、杠铃等器械训练，或者采用自重训练如倒立撑等。
+* 对于灵敏性和柔韧性，可以通过瑜伽、拉伸和舞蹈等课程进行提升。
+* 平衡力训练可以通过单脚站立、波球训练等方式进行。
+* 下肢力量训练可结合深蹲、腿举、硬拉等动作。
+* 协调性训练可以继续通过跳绳、敏捷梯等多样化活动进行。
+
+**运动心理**：
+
+* 在运动训练中，保持积极的心态非常重要。建议郑翔文设定合理的短期和长期目标，以激励自己持续进步。
+* 同时，也要注意运动中的自我保护，避免过度训练导致的运动伤害，确保运动的安全性和可持续性。
+* 可以考虑寻找运动伙伴或参加运动团体，以增强运动的趣味性和社交性，从而更容易坚持锻炼。</pre></div></div>
+<style>.box { justify-content:center; display:flex; flex-wrap:wrap;  } </style>
+<div class="box">
+<div class="chart-container" id="5fc29cc49c844e5694023ced2438fd77" style="width:900px; height:500px; "></div>
+<script>
+        var chart_5fc29cc49c844e5694023ced2438fd77 = echarts.init(
+            document.getElementById('5fc29cc49c844e5694023ced2438fd77'), 'white', {renderer: 'canvas'});
+        var option_5fc29cc49c844e5694023ced2438fd77 = {
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "color": [
+        "#5470c6",
+        "#91cc75",
+        "#fac858",
+        "#ee6666",
+        "#73c0de",
+        "#3ba272",
+        "#fc8452",
+        "#9a60b4",
+        "#ea7ccc"
+    ],
+    "series": [
+        {
+            "type": "radar",
+            "name": "\u8ba1\u6570",
+            "data": [
+                [
+                    "168",
+                    "60",
+                    "6",
+                    "5",
+                    "5",
+                    "1",
+                    "6",
+                    "16"
+                ]
+            ],
+            "label": {
+                "show": false,
+                "margin": 8
+            },
+            "itemStyle": {
+                "normal": {}
+            },
+            "lineStyle": {
+                "show": true,
+                "width": 1,
+                "opacity": 1,
+                "curveness": 0,
+                "type": "solid"
+            },
+            "areaStyle": {
+                "opacity": 0
+            },
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        },
+        {
+            "type": "radar",
+            "name": "\u4e0a\u6b21\u8ba1\u6570",
+            "data": [
+                [
+                    "168",
+                    "60",
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                ]
+            ],
+            "label": {
+                "show": false,
+                "margin": 8
+            },
+            "itemStyle": {
+                "normal": {}
+            },
+            "lineStyle": {
+                "show": true,
+                "width": 1,
+                "opacity": 1,
+                "curveness": 0,
+                "type": "solid"
+            },
+            "areaStyle": {
+                "opacity": 0
+            },
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        },
+        {
+            "type": "radar",
+            "name": "\u6210\u7ee9\u53c2\u8003\u503c",
+            "data": [
+                [
+                    175,
+                    70,
+                    12,
+                    25,
+                    60,
+                    10,
+                    25,
+                    140
+                ]
+            ],
+            "label": {
+                "show": false,
+                "margin": 8
+            },
+            "itemStyle": {
+                "normal": {}
+            },
+            "lineStyle": {
+                "show": true,
+                "width": 1,
+                "opacity": 1,
+                "curveness": 0,
+                "type": "solid"
+            },
+            "areaStyle": {
+                "opacity": 0
+            },
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u8ba1\u6570",
+                "\u4e0a\u6b21\u8ba1\u6570",
+                "\u6210\u7ee9\u53c2\u8003\u503c"
+            ],
+            "selected": {},
+            "selectedMode": "single",
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "textStyle": {
+            "fontSize": 14
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "radar": [
+        {
+            "indicator": [
+                {
+                    "name": "\u8eab\u9ad8",
+                    "max": 180
+                },
+                {
+                    "name": "\u4f53\u91cd",
+                    "max": 100
+                },
+                {
+                    "name": "\u4e0a\u80a2\u529b\u91cf",
+                    "max": 50
+                },
+                {
+                    "name": "\u7075\u654f\u6027",
+                    "max": 50
+                },
+                {
+                    "name": "\u67d4\u97e7\u6027",
+                    "max": 50
+                },
+                {
+                    "name": "\u5e73\u8861\u529b",
+                    "max": 50
+                },
+                {
+                    "name": "\u4e0b\u80a2\u529b\u91cf",
+                    "max": 50
+                },
+                {
+                    "name": "\u534f\u8c03\u6027",
+                    "max": 50
+                }
+            ],
+            "startAngle": 90,
+            "name": {
+                "textStyle": {}
+            },
+            "splitLine": {
+                "show": true,
+                "lineStyle": {
+                    "show": true,
+                    "width": 1,
+                    "opacity": 1,
+                    "curveness": 0,
+                    "type": "solid"
+                }
+            },
+            "splitArea": {
+                "show": true,
+                "areaStyle": {
+                    "opacity": 0
+                }
+            },
+            "axisLine": {
+                "show": true,
+                "onZero": true,
+                "onZeroAxisIndex": 0
+            }
+        }
+    ],
+    "title": [
+        {
+            "show": true,
+            "text": "\u7efc\u5408\u4f53\u80fd\u5206\u6790",
+            "target": "blank",
+            "subtarget": "blank",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false
+        }
+    ]
+};
+        chart_5fc29cc49c844e5694023ced2438fd77.setOption(option_5fc29cc49c844e5694023ced2438fd77);
+    </script>
+<br/> <style>
+            .fl-table {
+                margin: 20px;
+                border-radius: 5px;
+                font-size: 12px;
+                border: none;
+                border-collapse: collapse;
+                max-width: 100%;
+                white-space: nowrap;
+                word-break: keep-all;
+            }
+
+            .fl-table th {
+                text-align: left;
+                font-size: 20px;
+            }
+
+            .fl-table tr {
+                display: table-row;
+                vertical-align: inherit;
+                border-color: inherit;
+            }
+
+            .fl-table tr:hover td {
+                background: #00d1b2;
+                color: #F8F8F8;
+            }
+
+            .fl-table td, .fl-table th {
+                border-style: none;
+                border-top: 1px solid #dbdbdb;
+                border-left: 1px solid #dbdbdb;
+                border-bottom: 3px solid #dbdbdb;
+                border-right: 1px solid #dbdbdb;
+                padding: .5em .55em;
+                font-size: 15px;
+            }
+
+            .fl-table td {
+                border-style: none;
+                font-size: 15px;
+                vertical-align: center;
+                border-bottom: 1px solid #dbdbdb;
+                border-left: 1px solid #dbdbdb;
+                border-right: 1px solid #dbdbdb;
+                height: 30px;
+            }
+
+            .fl-table tr:nth-child(even) {
+                background: #F8F8F8;
+            }
+        </style>
+<div class="chart-container" id="9b86a757df964afbb945cf03fece98e1" style="">
+<p class="title" style="font-size: 18px; font-weight:bold;"> </p>
+<p class="subtitle" style="font-size: 12px;"> </p>
+<table class="fl-table">
+<thead>
+<tr>
+<th>项目</th>
+<th>成绩</th>
+<th>上次成绩</th>
+<th>分数（满分5分）</th>
+<th>成绩参考值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>height</td>
+<td>168</td>
+<td>168</td>
+<td>4</td>
+<td>175</td>
+</tr>
+<tr>
+<td>weight</td>
+<td>60</td>
+<td>60</td>
+<td>4.5</td>
+<td>70</td>
+</tr>
+<tr>
+<td>pull-up</td>
+<td>None</td>
+<td>6</td>
+<td>3</td>
+<td>12</td>
+</tr>
+<tr>
+<td>push-up</td>
+<td>None</td>
+<td>5</td>
+<td>3.5</td>
+<td>25</td>
+</tr>
+<tr>
+<td>sit-up</td>
+<td>None</td>
+<td>5</td>
+<td>3</td>
+<td>60</td>
+</tr>
+<tr>
+<td>walk</td>
+<td>None</td>
+<td>1</td>
+<td>3.5</td>
+<td>10</td>
+</tr>
+<tr>
+<td>squat</td>
+<td>None</td>
+<td>6</td>
+<td>0</td>
+<td>25</td>
+</tr>
+<tr>
+<td>jump</td>
+<td>None</td>
+<td>16</td>
+<td>0</td>
+<td>140</td>
+</tr>
+</tbody>
+</table>
+</div>
+<br/> </div>
+<script>
+</script>
+</body>
+</html>

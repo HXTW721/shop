@@ -1,0 +1,170 @@
+html,
+body,
+#app {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+* {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* 科幻风格表格基本样式 */
+.sci-fi-table .el-table__body tr td.el-table__cell {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.sci-fi-table .el-table__body tr:hover > td.el-table__cell {
+    background-color: rgba(76, 182, 172, 0.1) !important;
+}
+
+/* 确保操作按钮容器是透明的 */
+.action-buttons {
+    background-color: transparent !important;
+}
+
+/* 移动端样式优化 */
+@media screen and (max-width: 768px) {
+    /* 移动端按钮放大 */
+    .el-button {
+        padding: 12px 20px !important;
+        font-size: 14px !important;
+    }
+    
+    /* 移动端表格响应式 */
+    .el-table {
+        width: 100% !important;
+        overflow-x: auto !important;
+    }
+    
+    /* 移动端表单元素放大 */
+    .el-input__inner,
+    .el-textarea__inner {
+        font-size: 16px !important; /* 避免iOS缩放 */
+        padding: 12px 15px !important;
+    }
+    
+    /* 弹窗宽度调整 */
+    .el-dialog {
+        width: 90% !important;
+        margin-top: 10vh !important;
+    }
+    
+    /* 强制滚动条显示，防止溢出 */
+    .el-main {
+        overflow-x: auto !important;
+    }
+    
+    /* 避免文字溢出 */
+    .el-table .cell {
+        word-break: break-word !important;
+        white-space: normal !important;
+    }
+}
+
+/* 移动端卡片样式代替表格 */
+@media screen and (max-width: 576px) {
+    .mobile-card-view .el-table__header-wrapper {
+        display: none !important; 
+    }
+    
+    .mobile-card-view .el-table__body-wrapper {
+        overflow: visible !important;
+    }
+    
+    .mobile-card-view .el-table__row {
+        display: block !important;
+        margin-bottom: 20px !important;
+        background: rgba(26, 42, 58, 0.8) !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    .mobile-card-view .el-table__cell {
+        display: flex !important;
+        padding: 10px 15px !important;
+        border-bottom: 1px solid rgba(76, 182, 172, 0.1) !important;
+    }
+    
+    .mobile-card-view .el-table__cell::before {
+        content: attr(data-label);
+        font-weight: bold;
+        width: 40%;
+        margin-right: 10px;
+        color: #4db6ac !important;
+    }
+}
+
+/* 增强型移动端交互样式 */
+body.is-mobile {
+    /* 禁用双击缩放 */
+    touch-action: manipulation;
+    
+    /* 确保Safari中输入框不会缩放 */
+    input, 
+    textarea, 
+    .el-input__inner, 
+    .el-textarea__inner {
+        font-size: 16px !important;
+    }
+    
+    /* 增加移动端按钮点击区域 */
+    .el-button {
+        padding: 12px 20px !important;
+        min-height: 44px !important; /* 推荐的最小点击区域 */
+    }
+    
+    /* 修复移动端菜单交互 */
+    .el-select-dropdown__item {
+        padding: 12px 20px !important;
+    }
+    
+    /* 调整移动端选择器 */
+    .el-select {
+        width: 100% !important;
+    }
+    
+    /* 移动端弹出框样式优化 */
+    .el-message-box {
+        width: 90% !important;
+    }
+    
+    /* 移动端表单元素间距 */
+    .el-form-item {
+        margin-bottom: 22px !important;
+    }
+    
+    /* 确保移动端滚动顺畅 */
+    .el-table {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* 小型移动设备额外优化 */
+body.is-small-mobile {
+    /* 进一步简化表格显示 */
+    .el-table__cell {
+        padding: 8px !important;
+    }
+    
+    /* 为小型设备进一步减小标题字体 */
+    .page-title, h1 {
+        font-size: 20px !important;
+    }
+    
+    /* 紧凑型按钮样式 */
+    .el-button {
+        padding: 10px 15px !important;
+    }
+    
+    /* 表单元素高度调整 */
+    .el-input__inner {
+        height: 36px !important;
+    }
+}

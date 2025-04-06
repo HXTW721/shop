@@ -1,0 +1,11 @@
+PyMySQL~=1.1.0
+flask~=3.0.2
+pandas~=2.2.1
+opencv-python~=4.9.0.80
+numpy~=1.26.4
+mediapipe~=0.10.11
+pyecharts~=2.0.5
+langchain~=0.1.14
+langchain-community~=0.0.19
+qianfan~=0.4.12.3
+beautifulsoup4~=4.12.3
