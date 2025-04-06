@@ -32,7 +32,7 @@ CREATE TABLE `teacher` (
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 INSERT INTO `teacher`
 VALUES ('1', '2001', '123456', 'admin');
-CREATE TABLE `videos` (
+CREATE TABLE `current` (
     `id` int NOT NULL AUTO_INCREMENT,
     `uid` varchar(100) NOT NULL,
     `name` varchar(100) NOT NULL,

@@ -3,26 +3,14 @@ import { Message } from 'element-ui'
 
 //创建 axios 请求实例
 const service = axios.create({
-    baseURL: '/api', // 基础请求地址
-    timeout: 60000, // 请求超时设置，增加到60秒
+    baseURL: '/api',
+    timeout: 60000,
     withCredentials: false, // 跨域请求是否需要携带 cookie
 })
 
 //创建请求拦截
 service.interceptors.request.use(
     (config) => {
-        // config.data = JSON.stringify(config.data) //数据转化
-
-        //配置请求头 这里不做处理在http做具体处理
-        /* config.headers = {
-          "Content-Type": "application/json",
-        }; */
-
-        /* const token = window.localStorage.getItem('userInfo') //这里取token之前，你肯定需要先拿到token,存一下
-        if (token) {
-            config.params = {'token':token} //如果要求携带在参数中
-            config.headers.token = token //如果要求携带在请求头中
-        } */
 
         console.log('请求配置', config)
         return config
@@ -38,7 +26,6 @@ service.interceptors.response.use(
         console.log('响应结果', res)
         let data = res.data
         // 处理自己的业务逻辑，比如判断 token 是否过期等等
-        // 代码块
         return data
     },
     (error) => {
@@ -93,10 +80,7 @@ service.interceptors.response.use(
             }
             error.message = '连接服务器失败'
         }
-        // Message.error(error.message)
         console.log(error.message)
-        /***** 处理结束 *****/
-        //如果不需要错误处理，以上的处理过程都可省略
         return Promise.resolve(error.response)
     }
 )

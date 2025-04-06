@@ -24,7 +24,7 @@
 
 ### 2.1 进入项目目录
 
-    cd AI-Exercise
+    cd AISports
 
 ### 2.2 安装依赖
 
@@ -33,10 +33,10 @@
 ### 2.3 添加数据库
 
     1. 执行 SQL 语句
-    source 文件所在路径/ai_db.sql;
+    source 文件所在路径/ai_db.sql和create_messages_table.sql;
 
     2. 修改app.py文件中的数据库连接
-    conn = pymysql.connect(host='127.0.0.1', port=3306, user='root', password='root', db='ai_db', charset='utf8')
+    conn = pymysql.connect(host='127.0.0.1', port=3306, user='root', password='3290321815', db='ai_db', charset='utf8')
 
 ### 2.4 启动后端
 

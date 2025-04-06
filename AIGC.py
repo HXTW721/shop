@@ -3,7 +3,6 @@ import os
 from pyecharts import options as opts
 from pyecharts.charts import Radar, Page
 from pyecharts.components import Table
-from pyecharts.options import ComponentTitleOpts
 from langchain.prompts.chat import (
     ChatPromptTemplate,
     SystemMessagePromptTemplate,
@@ -11,20 +10,6 @@ from langchain.prompts.chat import (
 )
 from langchain_community.llms import QianfanLLMEndpoint
 from bs4 import BeautifulSoup
-
-
-# student = [["小明", "男", 18]]
-# last_results = [[175, 70, 5, 70, 10, 50, 6, 61]]
-# current_results = [[175, 72, 6, 65, 10, 50, 6, 61]]
-#
-# # 成绩参考值
-# scoreReference = [[172, 73, 6, 142, 15, 80, 6, 61],[170, 65, 6, 142, 12, 80, 6, 61,]]
-#
-# # 成绩
-# scores = [[5, 3, 5, 3, 3, 3, 5, 3,]]
-#
-# # 项目
-# physical_items = [['height', 'weight', 'pull-up', 'push-up', 'sit-up', 'walk', 'squat', 'jump']]
 
 
 def create_chart(physical_items, last_results, current_results, scoreReference, scores):
@@ -43,9 +28,9 @@ def create_chart(physical_items, last_results, current_results, scoreReference, 
     ])
 
     # 添加数据到雷达图
-    radar.add("计数",current_results)  # 假设last_results是一个列表或可以转换为列表的对象
-    radar.add("上次计数", last_results)  # 同上
-    radar.add("成绩参考值", scoreReference)  # 使用iloc获取第一行并转换为列表
+    radar.add("计数",current_results)
+    radar.add("上次计数", last_results)
+    radar.add("成绩参考值", scoreReference)
 
     # 设置系列选项和全局选项
     radar.set_series_opts(label_opts=opts.LabelOpts(is_show=False))
@@ -57,20 +42,9 @@ def create_chart(physical_items, last_results, current_results, scoreReference, 
     headers = ["项目", "成绩", "上次成绩", "分数（满分5分）", "成绩参考值"]
     rows = [list(z) for z in zip(physical_items[0], last_results[0], current_results[0], scores[0], scoreReference[0])]  # 改名称
     table.add(headers, rows)
-    # 移除不兼容的ComponentTitleOpts配置
-    # table.set_global_opts(
-    #     title_opts=ComponentTitleOpts(
-    #         title="体测成绩单",
-    #         subtitle="详细数据对比"
-    #     )
-    # )
 
-    # 使用SimplePageLayout而不是DraggablePageLayout，禁用拖拽和Save Config按钮
     page = Page(layout=Page.SimplePageLayout)
     page.add(radar, table)
-
-    # print(page.render_embed())
-    # return page.render("./front/public/page.html")
     return page.render_embed()
 
 
@@ -103,8 +77,7 @@ def generate_advice(student, current_results):
                                                  squat={current_results[0][6]},
                                                  jump={current_results[0][7]}).to_string()  # 改人名
 
-    # 分割字符串以获取问题部分
-    # 假设系统提示和问题之间有一个换行符
+
     question_parts = formatted_prompt.split('\n')
     if len(question_parts) > 1:
         # 提取第二个部分，即问题本身
@@ -127,8 +100,7 @@ def generate_advice(student, current_results):
     print("=========================================")
     
     if answer.startswith("System"):
-        answer = answer[7:]  # 6是"system"的长度
-    # print(answer)
+        answer = answer[7:]
     return answer
 
 
@@ -145,11 +117,11 @@ def merge(student, physical_items, last_results, current_results, scoreReference
     # 确保scores有值
     if not scores or len(scores) == 0 or not scores[0]:
         print("分数数组为空，使用默认值")
-        scores = [["0"] * 8]  # 创建一个包含8个"0"的默认分数数组
-    elif len(scores[0]) < 8:
+        scores = [["0"] * 6]  # 创建一个包含6个"0"的默认分数数组
+    elif len(scores[0]) < 6:
         # 如果分数数组长度不足，补充默认值
-        print(f"分数数组长度不足: {len(scores[0])}/8，补充默认值")
-        scores[0].extend(["0"] * (8 - len(scores[0])))
+        print(f"分数数组长度不足: {len(scores[0])}/6，补充默认值")
+        scores[0].extend(["0"] * (6 - len(scores[0])))
     
     try:
         # 尝试创建图表
@@ -302,7 +274,3 @@ def merge(student, physical_items, last_results, current_results, scoreReference
             print(f"无法创建错误报告页面: {write_error}")
             
         return False
-
-
-# if __name__ == '__main__':
-#     merge(student, physical_items, last_results, current_results, scoreReference, scores)

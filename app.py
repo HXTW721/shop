@@ -1,7 +1,5 @@
-from threading import Thread
-
 import pymysql
-from flask import Flask, jsonify, request, send_from_directory, send_file, Response, stream_with_context
+from flask import Flask, jsonify, request, Response, stream_with_context
 from flask_cors import *
 
 from mian import *
@@ -9,7 +7,6 @@ from AIGC import *
 import os
 from langchain_community.llms.baidu_qianfan_endpoint import QianfanLLMEndpoint
 import json
-import sys
 import time
 import datetime
 
