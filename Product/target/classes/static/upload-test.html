@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品图片上传测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4a6bdf;
+        }
+
+        .upload-area {
+            border: 2px dashed #4a6bdf;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            background-color: #f0f5ff;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: #4a6bdf;
+            margin-bottom: 15px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .browse-btn {
+            color: #4a6bdf;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .preview-container {
+            margin-top: 30px;
+        }
+
+        .preview-title {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #4a6bdf;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: none;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background-color: #4a6bdf;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #3a5bcd;
+        }
+
+        .btn-delete {
+            background-color: #ff4757;
+        }
+
+        .btn-delete:hover {
+            background-color: #ff3742;
+        }
+
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .status.success {
+            background-color: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .status.info {
+            background-color: #cce5ff;
+            color: #004085;
+            display: block;
+        }
+
+        .upload-history {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .history-title {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #4a6bdf;
+        }
+
+        .history-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .history-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .history-img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .history-delete {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 71, 87, 0.8);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .history-item:hover .history-delete {
+            opacity: 1;
+        }
+
+        .history-filename {
+            padding: 5px;
+            font-size: 12px;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>商品图片上传测试</h1>
+
+    <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">📁</div>
+        <p>点击或拖放图片到此处上传</p>
+        <p>支持JPG, PNG, GIF格式</p>
+        <input type="file" id="fileInput" class="file-input" accept="image/jpeg,image/png,image/gif">
+    </div>
+
+    <div class="preview-container">
+        <h3 class="preview-title">图片预览</h3>
+        <img id="previewImage" class="preview-image" alt="图片预览">
+        <div>
+            <button id="uploadBtn" class="btn">上传图片</button>
+            <button id="deleteBtn" class="btn btn-delete" disabled>删除图片</button>
+        </div>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="response" id="response">
+        {/* 响应内容将显示在这里 */}
+    </div>
+
+    <div class="upload-history" id="uploadHistory" style="display: none;">
+        <h3 class="history-title">已上传图片</h3>
+        <div class="history-list" id="historyList">
+            {/* 历史记录将动态添加 */}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const previewImage = document.getElementById('previewImage');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const deleteBtn = document.getElementById('deleteBtn');
+        const status = document.getElementById('status');
+        const response = document.getElementById('response');
+        const uploadHistory = document.getElementById('uploadHistory');
+        const historyList = document.getElementById('historyList');
+
+        let selectedFile = null;
+        let uploadedFileName = null;
+        let uploadedFiles = JSON.parse(localStorage.getItem('uploadedFiles')) || [];
+
+        // 初始化页面时显示历史记录
+        renderUploadHistory();
+
+        // 点击上传区域触发文件选择
+        uploadArea.addEventListener('click', function() {
+            fileInput.click();
+        });
+
+        // 文件选择变化事件
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                selectedFile = this.files[0];
+
+                // 显示预览
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    previewImage.style.display = 'block';
+                    deleteBtn.disabled = true;
+                };
+                reader.readAsDataURL(selectedFile);
+
+                // 重置状态
+                showStatus('', '');
+                response.textContent = '';
+            }
+        });
+
+        // 上传按钮点击事件
+        uploadBtn.addEventListener('click', function() {
+            if (!selectedFile) {
+                showStatus('请先选择图片', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+
+            // 显示上传中状态
+            showStatus('上传中...', 'info');
+            uploadBtn.disabled = true;
+
+            // 发送上传请求
+            fetch('http://localhost:8080/upload/product', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.code === 200) {
+                        showStatus('上传成功！', 'success');
+                        // 提取文件名（从完整路径中）
+                        const path = data.data;
+                        uploadedFileName = path.substring(path.lastIndexOf('\\') + 1);
+                        deleteBtn.disabled = false;
+
+                        // 添加到历史记录
+                        addToUploadHistory(uploadedFileName, previewImage.src);
+                    } else {
+                        showStatus('上传失败: ' + (data.msg || '未知错误'), 'error');
+                    }
+                    response.textContent = JSON.stringify(data, null, 2);
+                    uploadBtn.disabled = false;
+                })
+                .catch(error => {
+                    showStatus('上传出错: ' + error.message, 'error');
+                    response.textContent = error.toString();
+                    uploadBtn.disabled = false;
+                });
+        });
+
+        // 删除按钮点击事件
+        deleteBtn.addEventListener('click', function() {
+            if (!uploadedFileName) {
+                showStatus('没有可删除的图片', 'error');
+                return;
+            }
+
+            // 确认删除
+            if (!confirm('确定要删除这张图片吗？此操作不可撤销。')) {
+                return;
+            }
+
+            // 显示删除中状态
+            showStatus('删除中...', 'info');
+            deleteBtn.disabled = true;
+
+            // 发送删除请求
+            fetch(`http://localhost:8080/upload/product/delete?name=${encodeURIComponent(uploadedFileName)}`, {
+                method: 'DELETE'
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.code === 200) {
+                        showStatus('删除成功！', 'success');
+                        // 重置状态
+                        previewImage.style.display = 'none';
+                        selectedFile = null;
+                        uploadedFileName = null;
+                        fileInput.value = '';
+                        deleteBtn.disabled = true;
+
+                        // 从历史记录中移除
+                        removeFromUploadHistory(uploadedFileName);
+                    } else {
+                        showStatus('删除失败: ' + (data.msg || '未知错误'), 'error');
+                        deleteBtn.disabled = false;
+                    }
+                    response.textContent = JSON.stringify(data, null, 2);
+                })
+                .catch(error => {
+                    showStatus('删除出错: ' + error.message, 'error');
+                    response.textContent = error.toString();
+                    deleteBtn.disabled = false;
+                });
+        });
+
+        // 显示状态消息
+        function showStatus(message, type) {
+            status.textContent = message;
+            status.className = 'status';
+            if (type) {
+                status.classList.add(type);
+            }
+        }
+
+        // 添加到上传历史记录
+        function addToUploadHistory(filename, dataUrl) {
+            // 检查是否已存在
+            const index = uploadedFiles.findIndex(file => file.name === filename);
+
+            if (index === -1) {
+                uploadedFiles.push({
+                    name: filename,
+                    dataUrl: dataUrl,
+                    date: new Date().toISOString()
+                });
+
+                // 保存到localStorage
+                localStorage.setItem('uploadedFiles', JSON.stringify(uploadedFiles));
+
+                // 更新UI
+                renderUploadHistory();
+            }
+        }
+
+        // 从上传历史记录中移除
+        function removeFromUploadHistory(filename) {
+            const index = uploadedFiles.findIndex(file => file.name === filename);
+
+            if (index !== -1) {
+                uploadedFiles.splice(index, 1);
+
+                // 保存到localStorage
+                localStorage.setItem('uploadedFiles', JSON.stringify(uploadedFiles));
+
+                // 更新UI
+                renderUploadHistory();
+            }
+        }
+
+        // 渲染上传历史记录
+        function renderUploadHistory() {
+            historyList.innerHTML = '';
+
+            if (uploadedFiles.length > 0) {
+                uploadHistory.style.display = 'block';
+
+                uploadedFiles.forEach(file => {
+                    const item = document.createElement('div');
+                    item.className = 'history-item';
+
+                    item.innerHTML = `
+                        <img src="${file.dataUrl}" class="history-img" alt="${file.name}">
+                        <div class="history-delete" onclick="deleteHistoryItem('${file.name}')">×</div>
+                        <div class="history-filename" title="${file.name}">${file.name}</div>
+                    `;
+
+                    historyList.appendChild(item);
+                });
+            } else {
+                uploadHistory.style.display = 'none';
+            }
+        }
+
+        // 删除历史记录项
+        window.deleteHistoryItem = function(filename) {
+            if (confirm('确定要从历史记录中删除此项吗？这不会删除服务器上的文件。')) {
+                removeFromUploadHistory(filename);
+                showStatus('已从历史记录中删除', 'info');
+            }
+        };
+
+        // 拖放功能
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '#f0f5ff';
+        });
+
+        uploadArea.addEventListener('dragleave', function() {
+            uploadArea.style.backgroundColor = '';
+        });
+
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '';
+
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                fileInput.files = e.dataTransfer.files;
+                const event = new Event('change');
+                fileInput.dispatchEvent(event);
+            }
+        });
+    });
+</script>
+</body>
+</html>

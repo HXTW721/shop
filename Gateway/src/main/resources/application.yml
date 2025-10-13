@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # 用户服务路由
+            - id: user
+              uri: lb://user
+              predicates:
+                - Path=/user/**
+              filters:
+                - StripPrefix=2
+                - name: RequestRateLimiter
+                  args:
+                    redis-rate-limiter.replenishRate: 10
+                    redis-rate-limiter.burstCapacity: 20
+                    key-resolver: '#{@userKeyResolver}'
+                    deny-empty-key: false
+                    empty-key-status-code: 401
+
+            # 商品服务路由
+            - id: product
+              uri: lb://product
+              predicates:
+                - Path=/product/**
+              filters:
+                - StripPrefix=2
+
+            # 订单服务路由
+            - id: order
+              uri: lb://order
+              predicates:
+                - Path=/order/**
+              filters:
+                - StripPrefix=2
+
+
+# Eureka配置
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    preferIpAddress: true
+    instanceId: ${spring.cloud.client.ip-address}:${server.port}
