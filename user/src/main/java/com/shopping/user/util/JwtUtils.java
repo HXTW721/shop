@@ -1,4 +1,4 @@
-package com.shopping.common.auth.util;
+package com.shopping.user.util;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.JWTVerifier;

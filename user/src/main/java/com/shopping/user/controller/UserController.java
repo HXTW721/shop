@@ -1,14 +1,9 @@
 package com.shopping.user.controller;
 
-import com.shopping.user.dto.LoginRequest;
-import com.shopping.user.dto.LoginResponse;
-import com.shopping.user.dto.RegisterRequest;
-import com.shopping.user.dto.RegisterResponse;
-import com.shopping.user.dto.UpdateUserRequest;
-import com.shopping.user.dto.UpdateUserResponse;
+import com.shopping.user.dto.*;
 import com.shopping.user.entity.User;
 import com.shopping.user.service.UserService;
-import com.shopping.common.result.Result;
+
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

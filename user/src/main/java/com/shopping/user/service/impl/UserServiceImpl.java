@@ -1,17 +1,18 @@
 package com.shopping.user.service.impl;
 
-import com.shopping.user.dto.LoginRequest;
-import com.shopping.user.dto.LoginResponse;
-import com.shopping.user.dto.RegisterRequest;
-import com.shopping.user.dto.RegisterResponse;
-import com.shopping.user.dto.UpdateUserRequest;
-import com.shopping.user.dto.UpdateUserResponse;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.shopping.user.dto.*;
 import com.shopping.user.entity.User;
 import com.shopping.user.mapper.UserMapper;
 import com.shopping.user.service.UserService;
-import com.shopping.common.auth.util.JwtUtils;
+
+import com.shopping.user.util.JwtUtils;
+import com.shopping.user.util.UserHolder;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -24,10 +25,12 @@ import java.time.format.DateTimeFormatter;
  */
 @Slf4j
 @Service
-public class UserServiceImpl implements UserService {
+public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
 
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private StringRedisTemplate stringRedisTemplate;
 
     /**
      * 用户登录
@@ -48,7 +51,10 @@ public class UserServiceImpl implements UserService {
             }
 
             // 根据用户名查询用户
-            User user = userMapper.selectByUserName(loginRequest.getUserName());
+            QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+            queryWrapper.eq("user_name", loginRequest.getUserName());
+            User user = userMapper.selectOne(queryWrapper);
+
             if (user == null) {
                 response.setMessage("用户名或密码错误");
                 response.setCode(401);
@@ -71,9 +77,13 @@ public class UserServiceImpl implements UserService {
 
             // 生成JWT token
             String token = JwtUtils.sign(user.getUserName(), user.getUserId(), user.getRole());
+            UserDTO userDTO = new UserDTO();
+            userDTO.setId(user.getUserId());
+            userDTO.setNickName(user.getUserName());
+            String key = "login:token" + token;
+            stringRedisTemplate.opsForValue().set(key, userDTO.toString());
 
-            // 更新最后登录时间
-            updateLastLoginTime(user.getUserId());
+
 
             // 设置响应数据
             response.setUserId(user.getUserId());
@@ -121,18 +131,20 @@ public class UserServiceImpl implements UserService {
             }
 
             // 检查用户名是否已存在
-            User existUser = userMapper.selectByUserName(registerRequest.getUserName());
+            QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+            queryWrapper.eq("user_name", registerRequest.getUserName());
+            User existUser = userMapper.selectOne(queryWrapper);
             if (existUser != null) {
                 response.setMessage("用户名已存在");
                 response.setCode(409);
                 return response;
             }
 
-
-
             // 检查手机号是否已存在
             if (StringUtils.hasText(registerRequest.getPhone())) {
-                existUser = userMapper.selectByPhone(registerRequest.getPhone());
+                queryWrapper.clear();
+                queryWrapper.eq("phone", registerRequest.getPhone());
+                existUser = userMapper.selectOne(queryWrapper);
                 if (existUser != null) {
                     response.setMessage("手机号已被注册");
                     response.setCode(409);
@@ -182,17 +194,19 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     public User getUserByUserName(String userName) {
-        return userMapper.selectByUserName(userName);
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("user_name", userName);
+        return userMapper.selectOne(queryWrapper);
     }
-
-
 
     /**
      * 根据手机号查询用户
      */
     @Override
     public User getUserByPhone(String phone) {
-        return userMapper.selectByPhone(phone);
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("phone", phone);
+        return userMapper.selectOne(queryWrapper);
     }
 
     /**
@@ -200,22 +214,11 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     public User getUserById(String userId) {
+        // 直接使用BaseMapper提供的selectById方法
         return userMapper.selectById(userId);
     }
 
-    /**
-     * 更新用户最后登录时间
-     */
-    @Override
-    public boolean updateLastLoginTime(String userId) {
-        try {
-            int result = userMapper.updateLastLoginTime(userId);
-            return result > 0;
-        } catch (Exception e) {
-            log.error("更新用户最后登录时间异常：{}", e.getMessage(), e);
-            return false;
-        }
-    }
+
 
     /**
      * 获取当前登录用户的个人信息
@@ -248,7 +251,10 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     public User getUserInfoByUserName(String targetUserName, String currentUserId, String currentUserRole) {
-        User targetUser = userMapper.selectByUserName(targetUserName);
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("user_name", targetUserName);
+        User targetUser = userMapper.selectOne(queryWrapper);
+        
         if (targetUser == null) {
             return null;
         }
@@ -326,7 +332,9 @@ public class UserServiceImpl implements UserService {
             // 验证用户名是否重复（如果要修改用户名）
             if (StringUtils.hasText(updateRequest.getUserName()) && 
                 !updateRequest.getUserName().equals(targetUser.getUserName())) {
-                User existingUser = userMapper.selectByUserName(updateRequest.getUserName());
+                QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+                queryWrapper.eq("user_name", updateRequest.getUserName());
+                User existingUser = userMapper.selectOne(queryWrapper);
                 if (existingUser != null) {
                     response.setCode(400);
                     response.setMessage("用户名已存在");
@@ -337,7 +345,9 @@ public class UserServiceImpl implements UserService {
             // 验证手机号是否重复（如果要修改手机号）
             if (StringUtils.hasText(updateRequest.getPhone()) && 
                 !updateRequest.getPhone().equals(targetUser.getPhone())) {
-                User existingUser = userMapper.selectByPhone(updateRequest.getPhone());
+                QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+                queryWrapper.eq("phone", updateRequest.getPhone());
+                User existingUser = userMapper.selectOne(queryWrapper);
                 if (existingUser != null) {
                     response.setCode(400);
                     response.setMessage("手机号已存在");
@@ -355,28 +365,27 @@ public class UserServiceImpl implements UserService {
                 }
             }
             
-            // 构建更新的用户对象
-            User updateUser = new User();
-            updateUser.setUserId(targetUserId);
+            // 使用UpdateWrapper进行条件更新
+            UpdateWrapper<User> updateWrapper = new UpdateWrapper<>();
+            updateWrapper.eq("user_id", targetUserId);
+            updateWrapper.set("update_time", LocalDateTime.now());
             
             // 只更新非空字段
             if (StringUtils.hasText(updateRequest.getUserName())) {
-                updateUser.setUserName(updateRequest.getUserName());
+                updateWrapper.set("user_name", updateRequest.getUserName());
             }
             if (StringUtils.hasText(updateRequest.getPassword())) {
-                updateUser.setPassword(updateRequest.getPassword());
+                updateWrapper.set("password", updateRequest.getPassword());
             }
             if (StringUtils.hasText(updateRequest.getPhone())) {
-                updateUser.setPhone(updateRequest.getPhone());
+                updateWrapper.set("phone", updateRequest.getPhone());
             }
             if (StringUtils.hasText(updateRequest.getRole())) {
-                updateUser.setRole(updateRequest.getRole());
+                updateWrapper.set("role", updateRequest.getRole());
             }
             
-            updateUser.setUpdateTime(LocalDateTime.now());
-            
             // 执行更新
-            int updateCount = userMapper.updateUserInfo(updateUser);
+            int updateCount = userMapper.update(null, updateWrapper);
             if (updateCount > 0) {
                 // 查询更新后的用户信息
                 User updatedUser = userMapper.selectById(targetUserId);

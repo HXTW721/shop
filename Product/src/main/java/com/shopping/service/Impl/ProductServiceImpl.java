@@ -34,6 +34,7 @@ public class ProductServiceImpl extends ServiceImpl<ProductMapper, Product> impl
             return Result.fail("请补全商品信息");
         }
 
+
         product.setValid(1);
         product.setCreateTime(LocalDateTime.now());
         product.setUpdateTime(LocalDateTime.now());

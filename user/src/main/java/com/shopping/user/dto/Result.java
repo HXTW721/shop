@@ -1,4 +1,4 @@
-package com.shopping.common.result;
+package com.shopping.user.dto;
 
 import lombok.Data;
 

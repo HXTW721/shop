@@ -51,12 +51,6 @@ public interface UserService {
      */
     User getUserById(String userId);
 
-    /**
-     * 更新用户最后登录时间
-     * @param userId 用户ID
-     * @return 是否更新成功
-     */
-    boolean updateLastLoginTime(String userId);
 
     /**
      * 获取当前登录用户的个人信息
